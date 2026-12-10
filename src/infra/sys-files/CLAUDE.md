@@ -17,25 +17,6 @@ Na criação de um registro, a `versaoDb` é preenchida automaticamente a partir
 
 ---
 
-## Estrutura de Arquivos
-
-```
-src/infra/sys-files/
-├── sys-files.module.ts              # Importa TypeORM (SysFilesEntity, SqlFilesEntity, SystemsEntity)
-├── sys-files.controller.ts          # 7 endpoints REST
-├── sys-files.service.ts             # Lógica de negócio + integração com SqlFilesService
-├── dto/
-│   ├── create-sys-file.dto.ts       # Campos para criação (omite idFile, dthrFile, versaoDb)
-│   ├── update-sys-file.dto.ts       # PartialType de CreateSysFileDto
-│   └── response-sys-file.dto.ts    # Campos expostos na resposta (Exclude/Expose)
-├── entities/
-│   └── sys-file.entity.ts           # Tabela `sys_files`, PK int auto-increment
-└── enums/
-    └── sys-files-tipo.enum.ts       # UPDATE = 'U' | FULL = 'F'
-```
-
----
-
 ## Endpoints
 
 Base path: `/sys-files`

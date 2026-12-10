@@ -15,21 +15,6 @@ Todos os endpoints exigem autenticação JWT com escopo completo (`JwtGuard`).
 
 ---
 
-## Estrutura de Arquivos
-
-```
-src/infra/aws-s3/
-├── aws-s3.module.ts              # Registra AwsS3Service, AwsS3Controller e s3ClientFactory
-├── aws-s3.controller.ts          # 4 endpoints REST (POST/DELETE × local/S3)
-├── aws-s3.service.ts             # Lógica de upload/delete (disco e S3)
-├── dto/
-│   └── actions-file-object.dto.ts  # DTO com sanitização de path traversal
-└── factories/
-    └── s3-client.factory.ts      # Factory que injeta S3Client configurado
-```
-
----
-
 ## Endpoints
 
 Base path: `POST|DELETE /infra/aws-s3`  

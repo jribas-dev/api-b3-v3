@@ -15,7 +15,16 @@
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix"
   },
   "overrides": {
-    "fast-xml-parser": "^5.7.1"
+    "fast-xml-parser": "^5.7.1",
+    "@nestjs/cli": {
+      "glob": "^14.0.9"
+    },
+    "typeorm": {
+      "glob": "^14.0.9"
+    },
+    "@swc/cli": {
+      "minimatch": "^11.0.12"
+    }
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.948.0",

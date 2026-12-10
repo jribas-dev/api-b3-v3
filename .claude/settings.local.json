@@ -19,5 +19,8 @@
       "Read(//tmp/**)",
       "Bash(git push *)"
     ]
+  },
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": false
   }
 }

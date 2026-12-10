@@ -13,45 +13,6 @@ O módulo `AwsSesModule` tem duas responsabilidades distintas:
 
 ---
 
-## Estrutura de Arquivos
-
-```
-aws-ses/
-├── aws-ses.module.ts          # Módulo raiz — importa AwsSenderModule, registra AccountSESEntity
-├── aws-ses.controller.ts      # Endpoints REST (prefixo: /infra/aws-ses)
-├── aws-ses.service.ts         # Lógica de identidades SES + espelho account_ses
-├── entities/
-│   └── account-ses.entity.ts  # Tabela account_ses (PK: identity string)
-├── dto/
-│   ├── check-identity.dto.ts         # Query: identity (domínio ou e-mail)
-│   ├── create-domain-identity.dto.ts # Body: domain
-│   ├── create-email-identity.dto.ts  # Body: emailAddress
-│   └── list-identidies.dto.ts        # Query: pageSize, nextToken
-├── factories/
-│   └── ses-client.factory.ts  # Provider SES_CLIENT (SESv2Client via ConfigService)
-├── filter/
-│   └── ses-exception.filter.ts # Captura SESv2ServiceException → HTTP 400/404/409/500
-└── sender/
-    ├── sender.module.ts        # Sub-módulo; exporta AwsSenderService
-    ├── sender.service.ts       # sendTemplateEmail / sendEmail
-    ├── enums/
-    │   └── template-type.enum.ts      # WELCOME | PASSWORD_RESET | NEWUSER_CALL
-    ├── factories/
-    │   └── template-factory.service.ts # Resolve handler pelo TemplateType
-    ├── handlers/
-    │   ├── welcome.handler.ts          # Contexto: { name }
-    │   ├── password-reset.handler.ts   # Contexto: { name, resetLink }
-    │   └── newuser-call.handler.ts     # Contexto: { name, newUserLink }
-    ├── interfaces/
-    │   └── template-handler.interface.ts # Interface TemplateHandler<TContext>
-    └── layouts/
-        ├── welcome.hbs
-        ├── password-reset.hbs
-        └── newuser-call.hbs
-```
-
----
-
 ## Endpoints REST
 
 Base: `POST|GET|DELETE /infra/aws-ses`  

@@ -6,45 +6,6 @@ Servidor de autorização da API. Gerencia todo o ciclo de vida de autenticaçã
 
 ---
 
-## Estrutura de Arquivos
-
-```
-src/auth/
-├── auth.module.ts
-├── auth.controller.ts           # POST /auth/login, /auth/instance, /auth/refresh, /auth/logout
-├── auth.service.ts
-├── jwt/
-│   ├── jwt.payload.interface.ts # Contrato do payload JWT
-│   └── jwt.strategy.ts          # Passport strategy — valida token + verifica blacklist
-├── guards/
-│   ├── jwt.guard.ts             # Valida assinatura + blacklist
-│   ├── user-instance.guard.ts   # Exige dbId no payload (token de instância)
-│   ├── admin.guard.ts           # isRoot OU roleBack ∈ {admin, supervisor} OU roleFront = supervisor
-│   ├── roles-back.guard.ts      # RBAC backend dinâmico via @RolesBack(...)
-│   ├── roles-front.guard.ts     # RBAC frontend dinâmico via @RolesFront(...)
-│   └── root.guard.ts            # Exclusivo ao superadmin (isRoot === true)
-├── decorators/
-│   ├── roles-back.decorator.ts  # @RolesBack(...roles)
-│   └── roles-front.decorator.ts # @RolesFront(...roles)
-├── black-list/
-│   ├── black-list.module.ts
-│   ├── black-list.entity.ts     # Tabela: token_blacklist
-│   └── black-list.service.ts
-├── refresh-token/
-│   ├── refresh-token.entity.ts  # Tabela: token_refresh
-│   └── refresh-token.service.ts
-├── login-attempt/
-│   └── login-attempt.service.ts # Rate-limiting em memória (Map)
-├── password/
-│   └── password.service.ts      # bcrypt, saltRounds=12
-└── reset-password/
-    ├── reset-password.controller.ts  # POST /auth/reset-password, GET /check, POST /update
-    ├── reset-password.entity.ts      # Tabela: token_reset
-    └── reset-password.service.ts
-```
-
----
-
 ## Fluxo de Autenticação em Duas Etapas
 
 ```

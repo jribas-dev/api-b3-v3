@@ -47,14 +47,3 @@ POST /user-pre/confirm
 O `auth` module consome este domínio em dois momentos:
 1. **`POST /auth/login`** — valida credenciais consultando `UserEntity` pelo email.
 2. **`POST /auth/instance`** — chama `UserInstanceService.findValid(userId, dbId)` para confirmar o vínculo ativo e compor o JWT com escopo (`instanceId`, `roleBack`, `roleFront`).
-
-## Estrutura de arquivos
-
-```
-src/user-domain/
-├── user-domain.module.ts       # Agrega e re-exporta os 4 sub-módulos
-├── instance/                   # CRUD de tenants
-├── user/                       # CRUD de usuários ativos
-├── user-instance/              # Vínculos User↔Tenant + RBAC
-└── user-pre/                   # Fluxo de convite/pré-cadastro
-```

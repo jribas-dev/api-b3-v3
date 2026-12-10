@@ -4,22 +4,6 @@ Domínio de **gestão de vendas** sobre o banco do tenant. O módulo cobre todo 
 
 > Todas as queries deste módulo executam no banco do tenant resolvido pelo [`TenantModule`](../tenant/CLAUDE.md). Schema completo das 253 tabelas em **[agent_docs/tenant_schema.md](../../agent_docs/tenant_schema.md)**. Contrato HTTP (DTOs, exemplos de payload) em **[agent_docs/api-b3vendas.md](../../agent_docs/api-b3vendas.md)**.
 
-## Estrutura Interna
-
-```
-src/b3vendas/
-├── b3vendas.module.ts              # Importa todos os sub-módulos
-├── shared/                         # SellerContext + DecimalTransformer (re-exporta TenantModule)
-├── cliente/                        # CRUD de clientes (cnt) e tabela de preços
-├── operacao/                       # Operações fiscais permitidas por empresa (operacoes)
-├── produto/                        # Catálogo, busca, preço por cliente, cálculo de impostos
-├── formas-pagamento/               # formapg + condpg (sem controller próprio)
-├── venda/                          # Pedido/venda mestre (venda + vendacaixa)
-├── venda-item/                     # Itens do pedido (vendaitem)
-├── equipe/                         # Equipe de vendas (cntequipe)
-└── metricas/                       # Indicadores agregados (read-only)
-```
-
 ## Sub-módulos
 
 | Sub-módulo | Responsabilidade | Documentação |

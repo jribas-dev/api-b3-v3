@@ -52,17 +52,3 @@ Não existe endpoint de `DELETE` — instâncias são desativadas via `isActive:
   |---|---|---|---|
   | `admin@b3erp.com.br` | `admin` | `[admin, supersaler, inventory, buyer]` | `1` |
   | `super@b3erp.com.br` | `supervisor` | `[admin, supersaler, inventory]` | `2` |
-
-## Arquivos
-
-```
-src/instance/
-├── entities/instance.entity.ts
-├── dto/
-│   ├── create-instance.dto.ts
-│   ├── update-instance.dto.ts
-│   └── response-instance.dto.ts
-├── instance.controller.ts
-├── instance.service.ts
-└── instance.module.ts
-```

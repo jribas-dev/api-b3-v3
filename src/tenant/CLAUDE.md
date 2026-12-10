@@ -10,22 +10,6 @@ Módulo compartilhado de nível raiz que fornece **acesso multi-tenant ao banco 
 - Expor leitura de parâmetros de configuração por tenant via tabela `cfg`.
 - Expor operações sobre a tabela `usu` do tenant (listagem de back-office para vínculo + update dos campos `userId`, `nome`, `email`, `telefone`).
 
-## Estrutura de Arquivos
-
-```
-src/tenant/
-├── tenant.module.ts          # Módulo raiz — providers globais para toda a app
-├── tenant.controller.ts      # Endpoints: /tenant/emitentes, /tenant/cfg, /tenant/usu/*
-├── tenant.service.ts         # Factory + cache de DataSources por dbId
-├── cfg.service.ts            # Leitura de parâmetros tenant-scoped (tabela cfg)
-├── emp.service.ts            # Listagem de emitentes (cnt-classe emitente) do usuário
-├── usu.service.ts            # Listagem back-office + update de campos da tabela usu
-├── tenant-entities.ts        # Registro central de entities tenant (TENANT_ENTITIES)
-├── dto/                      # DTOs de request/response do controller
-└── entities/
-    └── cfg.entity.ts         # Entity da tabela cfg
-```
-
 ## TenantService
 
 ### API Pública
@@ -161,22 +145,6 @@ export const TENANT_ENTITIES = [
 ```
 
 > **Atenção:** Todas as entities do tenant são registradas em **todas** as conexões, independentemente do módulo que fará uso delas. Ao adicionar uma nova entity tenant, importá-la aqui é obrigatório para que o repositório funcione.
-
-## Estrutura do Módulo
-
-```typescript
-@Module({
-  imports: [TypeOrmModule.forFeature([InstanceEntity])],  // banco principal
-  controllers: [TenantController],
-  providers: [TenantService, CfgService, EmpService, UsuService],
-  exports: [TenantService, CfgService, EmpService, UsuService],
-})
-export class TenantModule {}
-```
-
-- Importa **apenas** `InstanceEntity` do banco principal (para resolver o dbId → coordenadas de conexão).
-- Não é dinâmico (sem `forRoot` / `forFeature`).
-- Exporta `TenantService`, `CfgService`, `EmpService` e `UsuService` para consumo por qualquer módulo da aplicação.
 
 ## Padrão de Consumo
 

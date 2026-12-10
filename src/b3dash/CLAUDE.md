@@ -10,39 +10,6 @@ Módulo de **dashboard multi-tenant** que expõe endpoints de leitura para monta
 - Prover shape unificado de resposta para **gráficos** (`ChartDataDto`) e **grids** (`GridResponseDto<T>`), simplificando a integração com o front.
 - Garantir **isolamento por tenant + empresa** via `EmpService.listEmitentes`, com cache de 24h tenant-aware apenas nos endpoints `/graph/*`.
 
-## Estrutura Interna
-
-```
-src/b3dash/
-├── b3dash.module.ts                       # Módulo raiz — agrega os 3 sub-módulos
-├── shared/
-│   ├── shared.module.ts                   # Importa TenantModule + CacheModule, exporta tudo
-│   ├── period.resolver.ts                 # Resolve flag S|M|T → SQL + labels + fillSeries
-│   ├── tenant-aware-cache.interceptor.ts  # Chave: b3dash:<dbId>:<path>:idemp=N:periodo=X
-│   └── dto/
-│       ├── graph-query.dto.ts             # { idemp, periodo }
-│       ├── list-query.dto.ts              # { idemp, periodo, page, limit, status? }
-│       ├── pagination-query.dto.ts        # { page=1, limit=50 (max 200) }
-│       ├── chart-series.dto.ts            # { name, data[] }
-│       ├── chart-data.dto.ts              # { chartType, labels[], series[] }
-│       └── grid-response.dto.ts           # { total, page, limit, items[] }
-├── faturamento/
-│   ├── faturamento.module.ts
-│   ├── faturamento.controller.ts          # 6 graph + 3 list
-│   ├── faturamento.service.ts
-│   └── dto/                               # FatPorClienteDto, FatPorProdutoDto, FatPorVendedorDto
-├── financeiro/
-│   ├── financeiro.module.ts
-│   ├── financeiro.controller.ts
-│   ├── financeiro.service.ts
-│   └── dto/                               # FinReceberDto, FinPagarDto, FinMovimentoDto
-└── estoque/
-    ├── estoque.module.ts
-    ├── estoque.controller.ts
-    ├── estoque.service.ts
-    └── dto/                               # EstLancamentoDto, EstProdutoDto, EstFornecedorDto
-```
-
 ## Convenção de Rotas
 
 ```

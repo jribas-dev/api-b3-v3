@@ -9,24 +9,6 @@ Gerencia scripts SQL versionados por sistema, permitindo upload, consulta e down
 - Permitir que clientes consultem quais updates precisam aplicar a partir de uma versão base.
 - Retornar o binário do script em Base64 para download pelo cliente.
 
-## Estrutura de Arquivos
-
-```
-sql-files/
-├── dto/
-│   ├── create-sql-file.dto.ts    # Payload de criação (multipart/form-data)
-│   ├── update-sql-file.dto.ts    # PartialType de CreateSqlFileDto
-│   ├── response-sql-file.dto.ts  # Resposta pública (exclui o blob script)
-│   └── download-sql-file.ts      # Resposta de download (idSql + sqlData base64)
-├── entities/
-│   └── sql-file.entity.ts        # Tabela sql_files
-├── enums/
-│   └── sql-files-tipo.enum.ts    # SqlFilesTipo: UPDATE='U' | FULL='F'
-├── sql-files.controller.ts
-├── sql-files.service.ts
-└── sql-files.module.ts
-```
-
 ## Entidade — `sql_files`
 
 | Coluna     | Tipo                   | Descrição                                    |
